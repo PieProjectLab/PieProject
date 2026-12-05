@@ -1,0 +1,7 @@
+{
+  "name": "subscription-mirror",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "mirror": "node mirror.mjs" }
+}
