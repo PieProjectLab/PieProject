@@ -25,6 +25,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dist
-          git diff --cached --quiet || git commit -m "Обновление зеркала"
-          git push
+          # Принудительно добавляем папку dist, игнорируя .gitignore
+          git add -f dist
+          # Проверяем, есть ли изменения, чтобы не было ошибки при пустом коммите
+          if git diff --cached --quiet; then
+            echo "Нет изменений для коммита"
+          else
+            git commit -m "Обновление зеркала"
+            git push
+          fi
